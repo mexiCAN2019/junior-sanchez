@@ -36,6 +36,10 @@ const SERVES = [
   "Double fault. It happens to everyone.",
 ];
 
+/* Oldest entries drop off past these. */
+const MAX_LINES = 200;
+const MAX_HISTORY = 100;
+
 type Result = { kind: "out" | "err"; text: string[] } | "clear";
 
 const out = (...text: string[]): Result => ({ kind: "out", text });
@@ -126,7 +130,7 @@ export function Terminal() {
   function submit(e: FormEvent) {
     e.preventDefault();
     const raw = input;
-    if (raw.trim()) history.current.push(raw.trim());
+    if (raw.trim()) history.current = [...history.current, raw.trim()].slice(-MAX_HISTORY);
     cursor.current = history.current.length;
     setInput("");
 
@@ -136,7 +140,8 @@ export function Terminal() {
       return;
     }
     const make = (kind: Line["kind"], text: string): Line => ({ id: nextId.current++, kind, text });
-    setLines((prev) => [...prev, make("in", raw), ...result.text.map((t) => make(result.kind, t))]);
+    const added = [make("in", raw), ...result.text.map((t) => make(result.kind, t))];
+    setLines((prev) => [...prev, ...added].slice(-MAX_LINES));
   }
 
   function onKeyDown(e: KeyboardEvent<HTMLInputElement>) {

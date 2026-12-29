@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore, type PointerEvent } from "react";
+import { useLayoutEffect, useRef, useState, useSyncExternalStore, type PointerEvent } from "react";
 import styles from "./RallyCourt.module.css";
 
 /* Court geometry, to scale: 28 SVG units per meter, seen from above. */
@@ -38,6 +38,10 @@ const easeOut = (t: number) => 1 - (1 - t) ** 3;
 // Roughly normal noise: the more you rally, the more your shots wander.
 const noise = () => (Math.random() + Math.random() + Math.random() - 1.5) / 1.5;
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+function place(el: SVGGElement | null, p: Pt) {
+  el?.setAttribute("transform", `translate(${p.x} ${p.y})`);
+}
 
 function randomTarget(): Pt {
   return { x: rand(NET + 70, RIGHT - 30), y: rand(TOP + 30, BOTTOM - 30) };
@@ -80,7 +84,8 @@ export function RallyCourt() {
   const them = useRef<Pt>(THEM_START);
   const busy = useRef(false);
   const rallyRef = useRef(0);
-  const alive = useRef(true);
+  /** Goes up each time the page is left, which cancels any shot still in play. */
+  const visit = useRef(0);
   const markId = useRef(0);
 
   const [rally, setRally] = useState(0);
@@ -90,25 +95,37 @@ export function RallyCourt() {
   const [message, setMessage] = useState("Click the far side of the court to hit.");
   const best = useSyncExternalStore(subscribeBest, readBest, () => 0);
 
-  useEffect(() => {
-    alive.current = true;
+  // Leaving the page usually hides it rather than unmounting it (cacheComponents), so
+  // refs survive. Cancel the shot on the way out and set up for a serve on the way in.
+  useLayoutEffect(() => {
+    busy.current = false;
+    ball.current = SERVE_SPOT;
+    you.current = YOU_START;
+    them.current = THEM_START;
+    place(youEl.current, YOU_START);
+    place(themEl.current, THEM_START);
+    shadowEl.current?.setAttribute("cx", String(SERVE_SPOT.x));
+    shadowEl.current?.setAttribute("cy", String(SERVE_SPOT.y));
+    ballEl.current?.setAttribute("cx", String(SERVE_SPOT.x));
+    ballEl.current?.setAttribute("cy", String(SERVE_SPOT.y));
+    ballEl.current?.setAttribute("r", "6");
     return () => {
-      alive.current = false;
+      visit.current += 1;
     };
   }, []);
 
-  function place(el: SVGGElement | null, p: Pt) {
-    el?.setAttribute("transform", `translate(${p.x} ${p.y})`);
-  }
-
-  /** Fly the ball from → to with an arc of `apex`, moving a player alongside. */
+  /**
+   * Fly the ball from → to with an arc of `apex`, moving a player alongside.
+   * Resolves to false if the page was left before the ball landed.
+   */
   function fly(from: Pt, to: Pt, apex: number, mover?: [SVGGElement | null, Pt, Pt]) {
     const speedUp = Math.max(0.55, 1 - rallyRef.current * 0.03);
     const duration = (380 + dist(from, to) * 0.95) * speedUp;
-    return new Promise<void>((resolve) => {
+    const thisVisit = visit.current;
+    return new Promise<boolean>((resolve) => {
       const start = performance.now();
       const frame = (now: number) => {
-        if (!alive.current) return resolve();
+        if (visit.current !== thisVisit) return resolve(false);
         const t = Math.min(1, (now - start) / duration);
         const x = from.x + (to.x - from.x) * t;
         const y = from.y + (to.y - from.y) * t;
@@ -124,7 +141,7 @@ export function RallyCourt() {
           place(el, { x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k });
         }
         if (t < 1) requestAnimationFrame(frame);
-        else resolve();
+        else resolve(true);
       };
       requestAnimationFrame(frame);
     });
@@ -134,7 +151,7 @@ export function RallyCourt() {
     const id = markId.current++;
     setMarks((m) => [...m.slice(-6), { ...p, id, out }]);
     window.setTimeout(() => {
-      if (alive.current) setMarks((m) => m.filter((x) => x.id !== id));
+      setMarks((m) => m.filter((x) => x.id !== id));
     }, 1600);
   }
 
@@ -145,12 +162,13 @@ export function RallyCourt() {
       return;
     }
     busy.current = true;
+    const thisVisit = visit.current;
 
     const spread = 5 + rallyRef.current * 2.4;
     const land = { x: aim.x + noise() * spread, y: aim.y + noise() * spread };
     const themTo = { x: clamp(land.x + 70, NET + 80, RIGHT + 34), y: clamp(land.y, M - 10, VIEW_H - M + 10) };
 
-    await fly(ball.current, land, 70, [themEl.current, them.current, themTo]);
+    if (!(await fly(ball.current, land, 70, [themEl.current, them.current, themTo]))) return;
     them.current = themTo;
     ball.current = land;
 
@@ -163,11 +181,11 @@ export function RallyCourt() {
       rallyRef.current = 0;
       setRally(0);
       await wait(800);
-      if (!alive.current) return;
+      if (visit.current !== thisVisit) return;
       ball.current = SERVE_SPOT;
       you.current = YOU_START;
       them.current = THEM_START;
-      await fly(land, SERVE_SPOT, 20);
+      if (!(await fly(land, SERVE_SPOT, 20))) return;
       place(youEl.current, YOU_START);
       place(themEl.current, THEM_START);
       busy.current = false;
@@ -184,10 +202,10 @@ export function RallyCourt() {
     setMessage(onTarget ? "Right on the target." : PRAISE[n % PRAISE.length]);
 
     // The bounce carries to the opponent, who sends it back somewhere on your side.
-    await fly(land, themTo, 22);
+    if (!(await fly(land, themTo, 22))) return;
     const back = { x: rand(LEFT + 30, NET - 80), y: rand(TOP + 14, BOTTOM - 14) };
     const youTo = { x: clamp(back.x - 60, LEFT - 34, NET - 120), y: back.y };
-    await fly(themTo, back, 70, [youEl.current, you.current, youTo]);
+    if (!(await fly(themTo, back, 70, [youEl.current, you.current, youTo]))) return;
     you.current = youTo;
     ball.current = back;
     addMark(back, false);
