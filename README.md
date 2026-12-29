@@ -10,25 +10,43 @@ npm run build   # static production build
 npm run lint
 ```
 
+## Pages
+
+| Route | What's there |
+| --- | --- |
+| `/` | The cover, with links to each chapter |
+| `/programming` | Code: a working shell, numbers that turn into a chart, a maze solver, thoughts on AI |
+| `/tennis` | Court: the tool shed, animated stroke mechanics, a spin lab, the Big Three, great matches, a rally game |
+| `/muay-thai` | Ring: Darkside Muay Thai, the eight limbs, six fighting styles, a round timer |
+| `/faith` | Altar: Mary, St. Joseph, the saints, the Bible timeline, the liturgical year |
+
 ## Making it yours
 
-Personal content lives in **`src/content/site.ts`**: name, intro, the phrases the hero types, links
-and projects. The chapter text is in `src/components/sections/*.tsx`.
+All of the lists live in **`src/content/`**:
+
+- `site.ts`: name, intro, the phrases the cover types, links and projects
+- `chapters.ts`: the four chapters, their routes and taglines
+- `tennis.ts`: Big Three numbers (as of December 2026; Djokovic is still playing) and matches
+- `saints.ts`, `bible-timeline.ts`: the saints, Mary's titles, and the twelve periods
+
+The longer text is in each page, `src/app/<route>/page.tsx`.
 
 ## How it's put together
 
 | Where | What |
 | --- | --- |
-| `src/app/layout.tsx` | Fonts (Fraunces, Newsreader, JetBrains Mono), metadata, and a tiny script that restores the theme before first paint |
-| `src/app/globals.css` | Design tokens (light + dark), and page/section layout |
-| `src/lib/liturgical.ts` | A simplified Roman Rite calendar: Easter, seasons, weeks, major feasts, liturgical color |
-| `src/components/LiturgyProvider.tsx` | Computes today's liturgical day in the visitor's browser and sets `<html data-lit>`, which drives the site-wide `--altar` accent |
-| `src/components/Terminal.tsx` | Chapter I: a small shell (`help`, `date`, `cd court`, …) |
-| `src/components/RallyCourt.tsx` | Chapter II: a to-scale clay court rally game; personal best kept in `localStorage` |
-| `src/components/EightLimbs.tsx`, `RoundTimer.tsx` | Chapter III: the eight weapons of Muay Thai, and a 5 × 3:00 round timer with a synthesized bell |
-| `src/components/RoseWindow.tsx`, `LiturgicalCalendar.tsx` | Chapter IV: a stained-glass rose window and the liturgical year strip, where clicking a season previews its color |
+| `src/app/layout.tsx` | Fonts, metadata, masthead and footer, and a tiny script that restores the theme before first paint |
+| `src/app/globals.css` | Design tokens (light + dark) and shared layout. The faith page has its own palette, the same in both themes, under `[data-page="altar"]` |
+| `src/components/SiteFrame.tsx` | Sets `data-page` from the current route |
+| `src/lib/figure.ts`, `src/components/figure/` | The posable figure behind the tennis strokes and Muay Thai styles: keyframes, leg inverse kinematics, smooth interpolation |
+| `src/lib/ball-flight.ts` | Tennis ball flight with drag, spin and bounce |
+| `src/lib/pathfind.ts` | Breadth-first and A* search |
+| `src/lib/liturgical.ts`, `LiturgyProvider.tsx` | A simplified Roman Rite calendar, computed in the visitor's browser, which drives the `--altar` accent |
+
+The Bible timeline follows the periods, colors and books of *The Bible Timeline* by Jeff Cavins
+(Ascension). The descriptions are original, and this site isn't affiliated with Ascension.
 
 ## Deploying
 
-The home page prerenders as static HTML, so it deploys anywhere that runs Next.js
+Every page prerenders as static HTML, so the site deploys anywhere that runs Next.js
 (Vercel is the zero-config option).

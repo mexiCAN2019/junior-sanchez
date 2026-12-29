@@ -98,16 +98,20 @@
   .almanac {
     display: none;
   }
+  .inner {
+    gap: 10px;
+  }
   .inner nav {
     margin-left: auto;
   }
-  .navLabel {
+  .num {
     display: none;
   }
-  .nav a {
-    padding: 6px 9px;
+  .nav {
+    gap: 0;
   }
-  .num {
-    font-size: 0.78rem;
+  .nav a {
+    padding: 10px 8px;
+    font-size: 0.95rem;
   }
 }

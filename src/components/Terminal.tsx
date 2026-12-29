@@ -1,6 +1,8 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
+import { chapters } from "@/content/chapters";
 import { site } from "@/content/site";
 import { ringBell } from "@/lib/audio";
 import { COLOR_LABELS, dayTitle, describeDay } from "@/lib/liturgical";
@@ -12,13 +14,11 @@ interface Line {
   text: string;
 }
 
-const CHAPTERS = ["code", "court", "ring", "altar"];
-
 const HELP = [
   "help             this list",
   "whoami           who runs this place",
   "ls               list the chapters",
-  "cd <chapter>     jump to code, court, ring or altar",
+  "cd <chapter>     open code, court, ring or altar",
   "cat about.txt    the short version",
   "projects         what's on the workbench",
   "date             today, by two calendars",
@@ -41,7 +41,7 @@ type Result = { kind: "out" | "err"; text: string[] } | "clear";
 const out = (...text: string[]): Result => ({ kind: "out", text });
 const err = (...text: string[]): Result => ({ kind: "err", text });
 
-function exec(raw: string, history: string[]): Result {
+function exec(raw: string, history: string[], go: (href: string) => void): Result {
   const [cmd = "", ...args] = raw.trim().split(/\s+/);
 
   switch (cmd.toLowerCase()) {
@@ -58,11 +58,12 @@ function exec(raw: string, history: string[]): Result {
     case "open": {
       const target = (args[0] ?? "~").replace(/\/$/, "").toLowerCase();
       if (target === "~" || target === "..") {
-        document.getElementById("top")?.scrollIntoView({ behavior: "smooth" });
+        go("/");
         return out("→ ~");
       }
-      if (CHAPTERS.includes(target)) {
-        document.getElementById(target)?.scrollIntoView({ behavior: "smooth" });
+      const chapter = chapters.find((c) => c.tone === target);
+      if (chapter) {
+        go(chapter.href);
         return out(`→ ${target}/`);
       }
       return err(`cd: no such chapter: ${target}`);
@@ -106,6 +107,7 @@ function exec(raw: string, history: string[]): Result {
 }
 
 export function Terminal() {
+  const router = useRouter();
   const [lines, setLines] = useState<Line[]>([
     { id: 0, kind: "sys", text: "almanac shell v1.0 — type `help` to look around." },
   ]);
@@ -128,7 +130,7 @@ export function Terminal() {
     cursor.current = history.current.length;
     setInput("");
 
-    const result = exec(raw, history.current);
+    const result = exec(raw, history.current, (href) => router.push(href));
     if (result === "clear") {
       setLines([]);
       return;
