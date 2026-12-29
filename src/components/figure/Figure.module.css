@@ -1,0 +1,32 @@
+.bone {
+  stroke: var(--ink);
+  stroke-linecap: round;
+  transition: stroke 0.15s;
+}
+.far {
+  stroke: color-mix(in srgb, var(--ink) 62%, var(--paper-2));
+}
+.on {
+  stroke: var(--tone);
+}
+.far.on {
+  stroke: color-mix(in srgb, var(--tone) 68%, var(--paper-2));
+}
+.head,
+.hand {
+  fill: var(--ink);
+}
+.handOn {
+  fill: var(--tone);
+}
+.glove {
+  fill: var(--tone);
+}
+.gloveFar {
+  fill: color-mix(in srgb, var(--tone) 68%, var(--paper-2));
+}
+.racquet {
+  fill: color-mix(in srgb, var(--paper) 45%, transparent);
+  stroke: var(--ink);
+  stroke-linecap: round;
+}

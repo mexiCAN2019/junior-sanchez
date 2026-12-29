@@ -1,0 +1,85 @@
+.shed {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  background: linear-gradient(#f2b469, #f6d49a 75%);
+  cursor: pointer;
+}
+.shed svg {
+  display: block;
+  width: 100%;
+}
+.grass {
+  fill: #5f7d3a;
+}
+.wall {
+  fill: #a8482a;
+}
+.plank {
+  stroke: rgb(0 0 0 / 0.22);
+  stroke-width: 3;
+  fill: none;
+}
+.roof {
+  fill: #3f3a36;
+}
+.dark {
+  fill: #1d1410;
+}
+.shelf {
+  stroke: #6b4a30;
+  stroke-width: 7;
+}
+.junk path {
+  fill: #4a382c;
+  stroke: #4a382c;
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.glow circle {
+  fill: #ffd96b;
+  opacity: 0;
+  filter: blur(22px);
+  transition: opacity 1s 0.7s;
+}
+.open .glow circle {
+  opacity: 0.6;
+}
+.racquet {
+  fill: none;
+  stroke: #f7efe0;
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.racquet .strings {
+  stroke-width: 1.200;
+}
+.racquet .grip {
+  stroke: #c0392b;
+  stroke-width: 10;
+}
+.ball {
+  fill: #d5ea3c;
+}
+.door {
+  transform-origin: 170px 320px;
+  transition: transform 1.3s cubic-bezier(0.45, 0.05, 0.2, 1);
+}
+.open .door {
+  transform: scaleX(0.16) skewY(-7deg);
+}
+.doorFace {
+  fill: #7e3520;
+}
+.brace {
+  fill: none;
+  stroke: #f1dcc0;
+  stroke-width: 9;
+}
+.knob {
+  fill: #f1dcc0;
+}

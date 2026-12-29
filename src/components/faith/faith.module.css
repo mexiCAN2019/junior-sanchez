@@ -1,0 +1,369 @@
+/* The page walks downhill: sky, horizon, sand, clay, soil. */
+.sky {
+  background: linear-gradient(#9fd0f3, #c8e4f8 45%, #e8f4fc);
+}
+.horizon {
+  background: linear-gradient(#e8f4fc, #fbf3e3);
+}
+.sand {
+  background: linear-gradient(#fbf3e3, #efd3a4);
+}
+.clay {
+  background: linear-gradient(#efd3a4, #d9984f);
+}
+.ground {
+  background: linear-gradient(#d9984f, #cd8743 45%);
+}
+
+.sand,
+.clay,
+.ground {
+  --ink: #38200f;
+  --ink-2: #543319;
+  --muted: #68431f;
+  --rule: #c08d50;
+  --paper: #fbf3e3;
+  --paper-2: #fdf6e9;
+  color: var(--ink);
+}
+
+/* Mary */
+.maryGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(24px, 5vw, 80px);
+  align-items: center;
+  padding-bottom: clamp(64px, 9vw, 120px);
+}
+.maryText h2 {
+  font-size: clamp(4.5rem, 13vw, 11rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 0.85;
+  color: #1c5f9c;
+}
+.maryText .role {
+  margin: 0.8em 0 1.2em;
+  font-family: var(--serif-display);
+  font-size: clamp(1.4rem, 2.6vw, 2rem);
+  line-height: 1.2;
+}
+.maryText blockquote {
+  margin: 1.6em 0 0;
+  padding-top: 1.2em;
+  border-top: 1px solid var(--rule);
+  font-family: var(--serif-display);
+  font-size: 1.35rem;
+  font-style: italic;
+  line-height: 1.35;
+}
+.maryText cite {
+  display: block;
+  margin-top: 0.5em;
+  font-family: var(--serif);
+  font-size: 1rem;
+  font-style: normal;
+  color: var(--ink-2);
+}
+
+.mary {
+  margin: 0;
+}
+.mary svg {
+  display: block;
+  width: 100%;
+  max-width: 540px;
+  margin: 0 auto;
+  overflow: visible;
+}
+.mary figcaption {
+  display: grid;
+  gap: 2px;
+  min-height: 5.4em;
+  margin-top: 4px;
+  text-align: center;
+}
+.mary figcaption strong {
+  font-family: var(--serif-display);
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: #1c5f9c;
+}
+
+.rays {
+  stroke: #e2b13c;
+  stroke-width: 5;
+  stroke-linecap: round;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: glow 6s ease-in-out infinite;
+}
+@keyframes glow {
+  50% {
+    transform: scale(1.03);
+    opacity: 0.7;
+  }
+}
+.moon {
+  fill: #fdf8e6;
+  stroke: #c9b27a;
+  stroke-width: 2;
+}
+.mantle {
+  fill: #2f7fc4;
+}
+.mantleEdge {
+  fill: #2469a8;
+}
+.dress {
+  fill: #fdfbf5;
+}
+.fold,
+.features {
+  fill: none;
+  stroke: #c5d3df;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.features {
+  stroke: #7a4a2b;
+  stroke-width: 2.500;
+}
+.sash {
+  fill: #8cc3ea;
+}
+.veil {
+  fill: #fdfbf5;
+}
+.skin {
+  fill: #d79f77;
+}
+.hair {
+  fill: #4a2c1a;
+}
+.mantleStars {
+  fill: #f7dc8b;
+}
+
+.star {
+  cursor: pointer;
+  outline: none;
+}
+.star path {
+  fill: #fff;
+  stroke: #b98a1e;
+  stroke-width: 1.500;
+  transform: scale(1.15);
+  transition: transform 0.25s, fill 0.25s;
+  animation: twinkle 3s ease-in-out infinite;
+}
+@keyframes twinkle {
+  50% {
+    opacity: 0.6;
+  }
+}
+.star:focus-visible circle {
+  stroke: #14304a;
+  stroke-width: 2.500;
+}
+.starOn path {
+  fill: #f4bf3a;
+  transform: scale(1.8);
+  animation: none;
+}
+
+/* Joseph: second only to Mary, on a wooden panel */
+.josephPanel {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  align-items: end;
+  gap: clamp(24px, 5vw, 72px);
+  padding: clamp(28px, 5vw, 64px) clamp(24px, 5vw, 64px) 0;
+  border-radius: 10px;
+  color: #fff3df;
+  background-color: #7c4520;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='600'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.004 .11' numOctaves='4' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2  0 0 0 0 .09  0 0 0 0 .03  0 0 0 1.5 -.55'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3C/svg%3E");
+}
+.josephText {
+  padding-bottom: clamp(28px, 5vw, 64px);
+}
+.josephText h2 {
+  font-size: clamp(3.2rem, 8vw, 6.5rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 0.9;
+}
+.josephText .role {
+  margin: 0.7em 0 1em;
+  font-family: var(--serif-display);
+  font-size: clamp(1.3rem, 2.2vw, 1.7rem);
+  line-height: 1.2;
+  color: #ffd99a;
+}
+.joseph {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  justify-self: center;
+}
+
+/* The companions */
+.saints {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(40px, 5vw, 64px) clamp(28px, 4vw, 56px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.medal {
+  display: block;
+  width: 172px;
+  margin-bottom: 20px;
+}
+.saints h3 {
+  font-size: 1.75rem;
+  font-weight: 600;
+}
+.known {
+  margin: 0.3em 0 0.7em;
+  font-family: var(--serif-display);
+  font-style: italic;
+  font-size: 1.15rem;
+}
+.dates {
+  margin: 0 0 0.8em;
+  font-size: 1rem;
+  color: var(--ink-2);
+}
+.saints p:last-child {
+  margin-bottom: 0;
+}
+.words {
+  font-style: italic;
+}
+
+.birds path {
+  animation: drift 7s ease-in-out infinite alternate;
+}
+.birds path:nth-child(2) {
+  animation-duration: 9s;
+}
+@keyframes drift {
+  to {
+    transform: translate(10px, -7px);
+  }
+}
+.ship {
+  animation: rock 5s ease-in-out infinite alternate;
+  transform-origin: 100px 160px;
+}
+@keyframes rock {
+  from {
+    transform: rotate(-4deg) translateX(-6px);
+  }
+  to {
+    transform: rotate(4deg) translateX(6px);
+  }
+}
+
+/* The bench at the bottom */
+.ground {
+  padding-top: clamp(56px, 8vw, 104px);
+  overflow: hidden;
+}
+.groundText {
+  max-width: 760px;
+  margin-bottom: 8px;
+}
+.groundText blockquote {
+  margin: 0;
+  font-family: var(--serif-display);
+  font-size: clamp(2rem, 5vw, 3.8rem);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+.groundText p {
+  margin: 1.2em 0 0;
+  font-size: 1.2rem;
+}
+.workshop {
+  display: block;
+  width: 100%;
+  min-width: 860px;
+  margin-bottom: -1px;
+}
+.plane {
+  animation: plane 4.5s cubic-bezier(0.45, 0, 0.3, 1) infinite;
+}
+@keyframes plane {
+  0% {
+    transform: translate(430px, 0);
+  }
+  62% {
+    transform: translate(800px, 0);
+  }
+  72% {
+    transform: translate(800px, -12px);
+  }
+  94% {
+    transform: translate(430px, -12px);
+  }
+  100% {
+    transform: translate(430px, 0);
+  }
+}
+.curl {
+  stroke-dasharray: 170;
+  animation: curl 4.5s linear infinite;
+}
+@keyframes curl {
+  0%,
+  4% {
+    stroke-dashoffset: 170;
+    opacity: 1;
+  }
+  62% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  72%,
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+
+@media (max-width: 900px) {
+  .maryGrid,
+  .josephPanel {
+    grid-template-columns: 1fr;
+  }
+  .maryGrid > :first-child {
+    order: 2;
+  }
+  .saints {
+    grid-template-columns: 1fr 1fr;
+  }
+  .josephText {
+    padding-bottom: 0;
+  }
+}
+@media (max-width: 560px) {
+  .saints {
+    grid-template-columns: 1fr;
+  }
+  .workshop {
+    margin-left: -150px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .plane {
+    animation: none;
+    transform: translate(620px, 0);
+  }
+  .curl {
+    animation: none;
+  }
+}

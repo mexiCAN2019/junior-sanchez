@@ -43,3 +43,8 @@
     display: none;
   }
 }
+
+/* The faith page has a single palette, so there is nothing to toggle there. */
+:global([data-page="altar"]) .toggle {
+  display: none;
+}

@@ -1,0 +1,129 @@
+.wrap {
+  display: grid;
+  grid-template-columns: minmax(230px, 3fr) minmax(0, 8fr);
+  gap: 24px clamp(24px, 4vw, 56px);
+}
+.list {
+  display: flex;
+  flex-direction: column;
+  grid-row: span 2;
+}
+.list button {
+  display: grid;
+  gap: 1px;
+  padding: 13px 0 13px 16px;
+  border: 0;
+  border-left: 4px solid var(--rule);
+  background: none;
+  color: var(--ink-2);
+  text-align: left;
+  cursor: pointer;
+}
+.list button:hover {
+  color: var(--ink);
+}
+.list button[aria-pressed="true"] {
+  border-color: var(--tone);
+  color: var(--ink);
+}
+.roman {
+  font-family: var(--serif-display);
+  font-size: 1.5rem;
+  line-height: 1.15;
+}
+.english {
+  font-size: 1rem;
+}
+
+.stage {
+  position: relative;
+  background: var(--paper-2);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.stage svg {
+  display: block;
+  width: 100%;
+  max-height: 500px;
+  overflow: visible;
+}
+.play {
+  position: absolute;
+  left: 16px;
+  bottom: 14px;
+  background: var(--paper);
+}
+.thai {
+  fill: var(--tone);
+  opacity: 0.16;
+  font-size: 96px;
+  font-weight: 700;
+}
+.floor {
+  stroke: var(--tone);
+  stroke-width: 5;
+}
+.chain {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 3;
+}
+.bag {
+  fill: color-mix(in srgb, var(--tone) 55%, #1a0d0d);
+}
+.seam {
+  stroke: rgb(255 255 255 / 0.35);
+  stroke-width: 3;
+}
+
+.read {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 4fr);
+  gap: 16px 40px;
+  min-height: 8.500em;
+}
+.text {
+  margin: 0;
+  font-size: 1.15rem;
+}
+.read dl {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  margin: 0;
+}
+.read dt {
+  color: var(--ink-2);
+  font-size: 1rem;
+}
+.read dd {
+  margin: 0;
+}
+.range {
+  display: flex;
+  gap: 3px;
+}
+.range > span {
+  padding: 3px 12px;
+  background: var(--paper-2);
+  color: var(--ink-2);
+}
+.range .lit {
+  background: var(--tone);
+  color: var(--paper);
+}
+
+@media (max-width: 860px) {
+  .wrap,
+  .read {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 16px;
+  }
+  .roman {
+    font-size: 1.25rem;
+  }
+}

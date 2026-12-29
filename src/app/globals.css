@@ -24,6 +24,13 @@
   --lit-red: #ad252b;
   --altar: var(--lit-green);
 
+  /* Grand Slam colors for the title chart, checked for colorblind separation */
+  --slam-ao: #1a7ab8;
+  --slam-rg: #bb4f27;
+  --slam-w: #0a826a;
+  --slam-us: #7a55c7;
+  --slam-ink: #ffffff;
+
   --glass-blue: #2a4f8f;
   --lead: #1c1915;
   --term-bg: #13120f;
@@ -57,6 +64,11 @@
     --lit-rose: #e79ab6;
     --lit-white: #e5c470;
     --lit-red: #e86a70;
+    --slam-ao: #3d95d6;
+    --slam-rg: #d2623a;
+    --slam-w: #2ba086;
+    --slam-us: #9272dc;
+    --slam-ink: #14120e;
     --glass-blue: #3f6fbf;
     --lead: #0b0a08;
     color-scheme: dark;
@@ -80,16 +92,63 @@
   --lit-rose: #e79ab6;
   --lit-white: #e5c470;
   --lit-red: #e86a70;
+  --slam-ao: #3d95d6;
+  --slam-rg: #d2623a;
+  --slam-w: #2ba086;
+  --slam-us: #9272dc;
+  --slam-ink: #14120e;
   --glass-blue: #3f6fbf;
   --lead: #0b0a08;
   color-scheme: dark;
 }
 
-:root[data-lit="green"] { --altar: var(--lit-green); }
-:root[data-lit="violet"] { --altar: var(--lit-violet); }
-:root[data-lit="rose"] { --altar: var(--lit-rose); }
-:root[data-lit="white"] { --altar: var(--lit-white); }
-:root[data-lit="red"] { --altar: var(--lit-red); }
+:root[data-lit="green"],
+:root[data-lit="green"] [data-page="altar"] { --altar: var(--lit-green); }
+:root[data-lit="violet"],
+:root[data-lit="violet"] [data-page="altar"] { --altar: var(--lit-violet); }
+:root[data-lit="rose"],
+:root[data-lit="rose"] [data-page="altar"] { --altar: var(--lit-rose); }
+:root[data-lit="white"],
+:root[data-lit="white"] [data-page="altar"] { --altar: var(--lit-white); }
+:root[data-lit="red"],
+:root[data-lit="red"] [data-page="altar"] { --altar: var(--lit-red); }
+
+/* The faith page keeps one palette in both themes: Marian blue above, earth below. */
+[data-page="altar"] {
+  --paper: #d3eafa;
+  --paper-2: #e6f3fc;
+  --paper-3: #bcdcf2;
+  --ink: #14304a;
+  --ink-2: #2f4d68;
+  --muted: #4a6780;
+  --rule: #9fc4de;
+  --code: #24507a;
+  --court: #a5461f;
+  --ring: #a51c30;
+  --gold: #a07521;
+  --lit-green: #2f6640;
+  --lit-violet: #5d3b80;
+  --lit-rose: #ab4668;
+  --lit-white: #87651a;
+  --lit-red: #ad252b;
+  --glass-blue: #2a4f8f;
+  --lead: #14304a;
+  color-scheme: light;
+}
+
+[data-page="altar"] .section + .section {
+  border-top: 0;
+}
+[data-page="altar"] .footer {
+  background: #5f3216;
+  color: #fff3df;
+}
+[data-page="altar"] .footer-motto em {
+  color: #ffd08a;
+}
+[data-page="altar"] .footer .label {
+  color: #ecc99b;
+}
 
 /* ─────────────────────────────────────────────────────────────
    Base
@@ -139,6 +198,12 @@ a {
 button {
   font: inherit;
   color: inherit;
+}
+
+.site {
+  min-height: 100svh;
+  background: var(--paper);
+  color: var(--ink);
 }
 
 ::selection {
@@ -419,9 +484,22 @@ button {
   font-size: clamp(1.8rem, 3vw, 2.4rem);
   margin: 0.5em 0 0.15em;
 }
-.unit h3 span {
+.unit a {
+  display: block;
+  text-decoration: none;
+}
+.unit h3 {
   color: var(--tone);
   font-style: italic;
+}
+.unit-go {
+  display: inline-block;
+  margin-bottom: 16px;
+  font-size: 1rem;
+  border-bottom: 1px solid var(--tone);
+}
+.unit a:hover .unit-go {
+  color: var(--tone);
 }
 .unit p {
   font-size: 1rem;
@@ -445,23 +523,64 @@ button {
    Chapters
    ───────────────────────────────────────────────────────────── */
 
-.chapter {
+.page-head {
   position: relative;
-  padding: clamp(88px, 13vw, 168px) 0;
-  border-top: 1px solid var(--rule);
+  padding: clamp(56px, 9vw, 112px) 0 clamp(40px, 6vw, 72px);
   overflow: hidden;
 }
-
-.chapter-head {
+.page-head .wrap {
   position: relative;
-  margin-bottom: clamp(48px, 7vw, 96px);
 }
+
+.section {
+  position: relative;
+  padding: clamp(64px, 9vw, 120px) 0;
+}
+.section + .section {
+  border-top: 1px solid var(--rule);
+}
+.section-head {
+  max-width: 720px;
+  margin-bottom: clamp(32px, 5vw, 56px);
+}
+.section-head h2 {
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
+  letter-spacing: -0.02em;
+}
+.section-head p {
+  margin: 0.9em 0 0;
+  font-size: 1.2rem;
+  color: var(--ink-2);
+}
+
+.next-chapter {
+  border-top: 1px solid var(--rule);
+}
+.next-chapter a {
+  display: block;
+  padding-top: clamp(36px, 5vw, 64px);
+  padding-bottom: clamp(36px, 5vw, 64px);
+  text-decoration: none;
+}
+.next-title {
+  display: block;
+  font-family: var(--serif-display);
+  font-size: clamp(3rem, 8vw, 6rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  transition: color 0.25s;
+}
+.next-chapter a:hover .next-title {
+  color: var(--tone);
+}
+
 .chapter-numeral {
   position: absolute;
-  top: -0.32em;
-  right: -0.04em;
+  top: -0.18em;
+  right: var(--gutter);
   font-family: var(--serif-display);
-  font-size: clamp(9rem, 28vw, 22rem);
+  font-size: clamp(9rem, 24vw, 19rem);
   font-weight: 700;
   line-height: 1;
   color: transparent;
@@ -493,7 +612,7 @@ button {
   font-style: italic;
   font-size: clamp(1.3rem, 2.4vw, 1.8rem);
   color: var(--ink-2);
-  max-width: 30ch;
+  max-width: 36ch;
 }
 
 .chapter-grid {
@@ -563,19 +682,6 @@ button {
 }
 
 /* Workbench (projects) */
-.workbench {
-  margin-top: clamp(64px, 9vw, 112px);
-}
-.workbench-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 24px;
-}
-.workbench-head h3 {
-  font-size: clamp(1.8rem, 3.5vw, 2.6rem);
-}
 .projects {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -593,11 +699,12 @@ button {
   padding-left: 24px;
   border-left: 1px solid var(--rule);
 }
-.project h4 {
+.project h3 {
   font-size: 1.45rem;
   margin: 10px 0 8px;
 }
 .project p {
+  max-width: 62ch;
   font-size: 1rem;
   color: var(--ink-2);
 }
@@ -619,96 +726,6 @@ button {
 }
 @media (max-width: 640px) {
   .project + .project { padding-left: 0; border-left: 0; }
-}
-
-/* Court: the scoring ornament */
-.score-strip {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.2em 0.6em;
-  align-items: baseline;
-  margin: 1.6em 0 0;
-  font-family: var(--serif-display);
-  font-size: clamp(1.6rem, 3.4vw, 2.4rem);
-  font-style: italic;
-  color: var(--muted);
-}
-.score-strip span:last-child {
-  color: var(--tone);
-}
-
-/* Altar: quote + patrons */
-.quote {
-  margin: clamp(64px, 9vw, 112px) 0 0;
-  padding: clamp(32px, 5vw, 56px) 0;
-  border-top: 1px solid var(--ink);
-  border-bottom: 1px solid var(--ink);
-  text-align: center;
-}
-.quote blockquote {
-  margin: 0 auto;
-  max-width: 24ch;
-  font-family: var(--serif-display);
-  font-size: clamp(1.8rem, 4.4vw, 3.4rem);
-  line-height: 1.12;
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: -0.01em;
-}
-.quote blockquote::before {
-  content: "“";
-  display: block;
-  font-size: 2.2em;
-  line-height: 0.6;
-  color: var(--altar);
-}
-.quote figcaption {
-  margin-top: 1.4em;
-}
-
-.patrons {
-  margin-top: clamp(64px, 9vw, 112px);
-}
-.patrons-head {
-  max-width: 52ch;
-  margin-bottom: 28px;
-}
-.patrons-head h3 {
-  font-size: clamp(1.8rem, 3.5vw, 2.6rem);
-  margin-bottom: 0.4em;
-}
-.patrons-head p {
-  color: var(--ink-2);
-}
-.patron-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
-}
-.patron {
-  position: relative;
-  padding: 22px 20px 20px;
-  background: var(--paper-2);
-  border-top: 3px solid var(--tone);
-  border-radius: 0 0 var(--radius) var(--radius);
-}
-.patron h4 {
-  font-size: 1.3rem;
-  margin: 8px 0 8px;
-}
-.patron p {
-  font-size: 0.98rem;
-  color: var(--ink-2);
-  margin: 0;
-}
-@media (max-width: 960px) {
-  .patron-list { grid-template-columns: 1fr 1fr; }
-}
-@media (max-width: 520px) {
-  .patron-list { grid-template-columns: 1fr; }
 }
 
 /* ─────────────────────────────────────────────────────────────

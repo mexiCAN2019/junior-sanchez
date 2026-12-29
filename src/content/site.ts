@@ -18,7 +18,7 @@ export const site = {
     "A personal almanac about programming, tennis, Muay Thai, and the Catholic faith.",
 
   intro:
-    "This is my corner of the internet: a notebook for the four things I keep coming back to. I write software, I play tennis, I train Muay Thai, and I'm Catholic. On paper they don't have much in common. In practice, they keep teaching me the same lesson.",
+    "This is my corner of the internet: a notebook for the four things I keep coming back to. I write software, I play tennis, I love Muay Thai, and I'm Catholic. On paper they don't have much in common. In practice, they keep teaching me the same lesson.",
 
   /** The hero finishes the sentence "I …" with each of these in turn. */
   typer: [
@@ -34,22 +34,13 @@ export const site = {
     email: "hello@example.com",
   },
 
+  /** Shown on the Programming page. Add your own: { name, description, tags, href } */
   projects: [
     {
       name: "This website",
       description:
-        "A personal almanac built with Next.js, React and TypeScript. Its accent color follows the Church's liturgical calendar.",
-      tags: ["Next.js", "TypeScript", "CSS"],
-    },
-    {
-      name: "Your next project",
-      description: "A short line about what it does and why you built it.",
-      tags: ["tag", "tag"],
-    },
-    {
-      name: "Something you're tinkering with",
-      description: "Half-finished counts. Workbenches are supposed to be messy.",
-      tags: ["wip"],
+        "Built with Next.js, React and TypeScript. The stroke animations, ball physics, path search and liturgical calendar are all written from scratch.",
+      tags: ["Next.js", "TypeScript", "SVG"],
     },
   ] as Project[],
 };

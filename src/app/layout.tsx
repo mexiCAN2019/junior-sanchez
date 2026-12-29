@@ -1,6 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import { Fraunces, JetBrains_Mono, Newsreader } from "next/font/google";
 import { LiturgyProvider } from "@/components/LiturgyProvider";
+import { Masthead } from "@/components/Masthead";
+import { RevealObserver } from "@/components/RevealObserver";
+import { SiteFrame } from "@/components/SiteFrame";
+import { Footer } from "@/components/sections/Footer";
 import { site } from "@/content/site";
 import "./globals.css";
 
@@ -24,7 +28,10 @@ const mono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: `${site.name} — Code, Court, Ring & Altar`,
+  title: {
+    default: `${site.name} — Code, Court, Ring & Altar`,
+    template: `%s — ${site.name}`,
+  },
   description: site.description,
 };
 
@@ -43,6 +50,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      data-scroll-behavior="smooth"
       className={`${display.variable} ${body.variable} ${mono.variable}`}
       suppressHydrationWarning
     >
@@ -51,7 +59,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body>
         <div className="grain" aria-hidden="true" />
-        <LiturgyProvider>{children}</LiturgyProvider>
+        <LiturgyProvider>
+          <SiteFrame>
+            <Masthead />
+            <main id="top">{children}</main>
+            <Footer />
+          </SiteFrame>
+          <RevealObserver />
+        </LiturgyProvider>
       </body>
     </html>
   );

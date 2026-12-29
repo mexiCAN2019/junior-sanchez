@@ -1,0 +1,49 @@
+.loop {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: loop;
+}
+.loop li {
+  position: relative;
+  counter-increment: loop;
+  padding: 0 0 34px 68px;
+}
+.loop li::before {
+  content: counter(loop);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--tone);
+  color: var(--paper);
+  font-family: var(--serif-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 42px;
+  text-align: center;
+}
+.loop li::after {
+  content: "";
+  position: absolute;
+  left: 20px;
+  top: 48px;
+  bottom: 6px;
+  width: 2px;
+  background: var(--rule);
+}
+.loop li:last-child {
+  padding-bottom: 0;
+}
+.loop li:last-child::after {
+  display: none;
+}
+.loop h3 {
+  padding-top: 5px;
+  font-size: 1.5rem;
+}
+.loop p {
+  margin: 0.35em 0 0;
+}

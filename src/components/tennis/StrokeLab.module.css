@@ -1,0 +1,139 @@
+.lab {
+  display: grid;
+  gap: 18px;
+}
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 28px;
+}
+.tabs button {
+  padding: 8px 0;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: none;
+  color: var(--ink-2);
+  font-family: var(--serif-display);
+  font-size: clamp(1.2rem, 2.4vw, 1.6rem);
+  cursor: pointer;
+}
+.tabs button:hover {
+  color: var(--ink);
+}
+.tabs button[aria-pressed="true"] {
+  color: var(--ink);
+  border-color: var(--tone);
+}
+
+.stage {
+  background: var(--paper-2);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.stage svg {
+  display: block;
+  width: 100%;
+  max-height: 520px;
+  overflow: visible;
+}
+.ground {
+  stroke: var(--tone);
+  stroke-width: 5;
+}
+.shadow {
+  fill: var(--ink);
+  opacity: 0.12;
+}
+.net path {
+  fill: none;
+  stroke: var(--ink-2);
+  stroke-width: 5;
+}
+.net .tape {
+  stroke: var(--ink);
+  stroke-width: 8;
+}
+.trail {
+  stroke: var(--tone);
+  stroke-linecap: butt;
+}
+.ball {
+  fill: #d5ea3c;
+  stroke: #6f7d12;
+  stroke-width: 1.500;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.scrub {
+  flex: 1 1 200px;
+}
+.scrub input {
+  display: block;
+  width: 100%;
+  height: 32px;
+  accent-color: var(--tone);
+}
+
+.read {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 16px 48px;
+  align-items: start;
+}
+.phase {
+  min-height: 7em;
+}
+.phase h3 {
+  font-size: 1.7rem;
+}
+.phase p {
+  max-width: 52ch;
+  margin: 0.3em 0 0;
+  font-size: 1.12rem;
+}
+.chain {
+  display: flex;
+  gap: 4px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.chain li {
+  padding: 7px 12px;
+  background: var(--paper-2);
+  color: var(--ink-2);
+  font-size: 0.98rem;
+  line-height: 1.2;
+  transition: background-color 0.2s, color 0.2s;
+}
+.chain li:first-child {
+  border-radius: 6px 0 0 6px;
+}
+.chain li:last-child {
+  border-radius: 0 6px 6px 0;
+}
+.chain .lit {
+  background: var(--tone);
+  color: var(--paper);
+}
+
+@media (max-width: 860px) {
+  .read {
+    grid-template-columns: 1fr;
+  }
+  .chain {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .chain li,
+  .chain li:first-child,
+  .chain li:last-child {
+    border-radius: 4px;
+    text-align: center;
+  }
+}

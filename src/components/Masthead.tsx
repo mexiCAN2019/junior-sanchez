@@ -1,46 +1,23 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { chapters } from "@/content/chapters";
 import { site } from "@/content/site";
 import { useLiturgy } from "./LiturgyProvider";
 import { ThemeToggle } from "./ThemeToggle";
 import styles from "./Masthead.module.css";
 
-const chapters = [
-  { id: "code", num: "I", label: "Code", tone: "code" },
-  { id: "court", num: "II", label: "Court", tone: "court" },
-  { id: "ring", num: "III", label: "Ring", tone: "ring" },
-  { id: "altar", num: "IV", label: "Altar", tone: "altar" },
-];
-
-// Sections that, when centered on screen, mean "no chapter is active".
-const otherSections = ["top", "practice"];
-
 export function Masthead() {
   const { today, hour } = useLiturgy();
-  const [active, setActive] = useState<string | null>(null);
-
-  useEffect(() => {
-    const ids = [...otherSections, ...chapters.map((c) => c.id)];
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) if (entry.isIntersecting) setActive(entry.target.id);
-      },
-      { rootMargin: "-45% 0px -50% 0px" },
-    );
-    for (const id of ids) {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
-    }
-    return () => observer.disconnect();
-  }, []);
+  const pathname = usePathname();
 
   return (
     <header className={styles.bar}>
       <div className={`wrap ${styles.inner}`}>
-        <a href="#top" className={styles.mark} aria-label={`${site.name}, back to top`}>
+        <Link href="/" className={styles.mark} aria-label={`${site.name}, home`}>
           {site.monogram}
-        </a>
+        </Link>
 
         <p className={styles.almanac} aria-live="polite">
           <span className={styles.dot} aria-hidden="true" />
@@ -57,15 +34,16 @@ export function Masthead() {
         <nav aria-label="Chapters">
           <ol className={styles.nav}>
             {chapters.map((c) => (
-              <li key={c.id}>
-                <a
-                  href={`#${c.id}`}
-                  className={`tone-${c.tone} ${active === c.id ? styles.active : ""}`}
-                  aria-current={active === c.id ? "location" : undefined}
+              <li key={c.href}>
+                <Link
+                  href={c.href}
+                  className={`tone-${c.tone} ${pathname === c.href ? styles.active : ""}`}
+                  aria-current={pathname === c.href ? "page" : undefined}
+                  aria-label={`${c.title}: ${c.topic}`}
                 >
                   <span className={styles.num}>{c.num}</span>
-                  <span className={styles.navLabel}>{c.label}</span>
-                </a>
+                  <span>{c.title}</span>
+                </Link>
               </li>
             ))}
           </ol>
