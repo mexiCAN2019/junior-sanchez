@@ -61,6 +61,10 @@ export default function MuayThaiPage() {
               Here&rsquo;s the timer I&rsquo;d want on the gym wall: five three-minute rounds, a minute of rest, a bell to
               start and finish, and a clap at ten seconds to empty the tank. Turn your sound on.
             </p>
+            <p>
+              Three minutes doesn&rsquo;t sound like a lot, but it feels like thirty during the fight. Start the clock
+              and keep looking around. It&rsquo;ll follow you, so you can feel how long a round really is.
+            </p>
           </div>
           <RoundTimer />
         </div>

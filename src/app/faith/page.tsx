@@ -2,22 +2,47 @@ import type { Metadata } from "next";
 import { BibleTimeline } from "@/components/faith/BibleTimeline";
 import { MaryCrown } from "@/components/faith/MaryCrown";
 import { JosephArt, SaintArt } from "@/components/faith/SaintArt";
+import { TrinityShield } from "@/components/faith/TrinityShield";
+import { Virtues } from "@/components/faith/Virtues";
 import { Workshop } from "@/components/faith/Workshop";
 import styles from "@/components/faith/faith.module.css";
 import { LiturgicalCalendar } from "@/components/LiturgicalCalendar";
 import { PageHeader } from "@/components/sections/PageHeader";
 import { saints } from "@/content/saints";
+import { cardinalVirtues, theologicalVirtues } from "@/content/virtues";
 
 export const metadata: Metadata = {
   title: "Faith",
-  description: "Mary, St. Joseph, the saints I look up to, and a timeline of the whole Bible.",
+  description: "The Holy Trinity, Mary, St. Joseph, the virtues, the saints I look up to, and a timeline of the whole Bible.",
 };
 
 export default function FaithPage() {
   return (
     <>
-      <div className={styles.sky}>
+      <div className={styles.space}>
         <PageHeader tone="altar" />
+        <section className={`wrap ${styles.trinityGrid}`} aria-labelledby="trinity">
+          <TrinityShield />
+          <div className={styles.trinityText}>
+            <h2 id="trinity">The Holy Trinity</h2>
+            <p className={styles.role}>One God in three Persons.</p>
+            <p>
+              Everything else on this page starts here. The Father, the Son and the Holy Spirit are not three gods,
+              or one God wearing three masks. Each is fully God, each is distinct, and there is only one God.
+            </p>
+            <p>
+              I won&rsquo;t ever get to the bottom of that. But it means God has never been alone: before there was a
+              world to love, there was love.
+            </p>
+            <blockquote>
+              In the name of the Father, and of the Son, and of the Holy Spirit.
+              <cite>Matthew 28:19</cite>
+            </blockquote>
+          </div>
+        </section>
+      </div>
+
+      <div className={styles.sky}>
         <section className={`wrap ${styles.maryGrid}`} aria-labelledby="mary">
           <div className={styles.maryText}>
             <h2 id="mary">Mary</h2>
@@ -37,6 +62,14 @@ export default function FaithPage() {
             </blockquote>
           </div>
           <MaryCrown />
+        </section>
+
+        <section className={`wrap ${styles.theological}`} aria-labelledby="theological">
+          <div className="section-head">
+            <h2 id="theological">The theological virtues</h2>
+            <p>Three gifts that come from God and lead back to him. You can&rsquo;t train your way into these. You ask.</p>
+          </div>
+          <Virtues virtues={theologicalVirtues} />
         </section>
       </div>
 
@@ -59,6 +92,17 @@ export default function FaithPage() {
             <JosephArt />
           </div>
         </div>
+
+        <section className={`wrap ${styles.cardinal}`} aria-labelledby="cardinal">
+          <div className="section-head">
+            <h2 id="cardinal">The cardinal virtues</h2>
+            <p>
+              Four habits the rest hang on; the name comes from the Latin for hinge. These you do train, one ordinary
+              day at a time, and grace does the heavy lifting.
+            </p>
+          </div>
+          <Virtues virtues={cardinalVirtues} />
+        </section>
 
         <div className="wrap" style={{ marginTop: "clamp(72px, 10vw, 136px)" }}>
           <div className="section-head">

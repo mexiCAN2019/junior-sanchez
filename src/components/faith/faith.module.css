@@ -1,4 +1,43 @@
-/* The page walks downhill: sky, horizon, sand, clay, soil. */
+/* The page walks downhill: space, sky, horizon, sand, clay, soil. */
+.space {
+  --ink: #f6f1e4;
+  --ink-2: #d3dcf0;
+  --muted: #a9b7d6;
+  --rule: #46547f;
+  --altar: #f4cf73;
+  position: relative;
+  isolation: isolate;
+  color: var(--ink);
+  /* The dawn at the bottom is a fixed height, and the padding keeps all text above it. */
+  --dawn: clamp(300px, 34vw, 460px);
+  padding-bottom: var(--dawn);
+  background:
+    linear-gradient(to top, #9fd0f3, #7fb8e6 12%, #4f8ccb 32%, #2a5a9e 54%, #16356f 72%, #0f2456cc 82%, #0b1a4466 91%, transparent) bottom / 100% calc(var(--dawn) + 90px) no-repeat,
+    radial-gradient(60% 45% at 22% 58%, #2b2a6b99, transparent),
+    radial-gradient(50% 40% at 85% 22%, #40205c80, transparent),
+    linear-gradient(#04060f, #070c22 55%, #0b1a44);
+}
+.space::before,
+.space::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  mask-image: linear-gradient(to top, transparent 160px, #000 520px);
+}
+.space::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='620' height='540'%3E%3Ccircle cx='335' cy='158' r='1.2' fill='%23fff' opacity='0.35'/%3E%3Ccircle cx='552' cy='100' r='1' fill='%23fff' opacity='0.7'/%3E%3Ccircle cx='223' cy='42' r='0.6' fill='%23ffe9b8' opacity='0.5'/%3E%3Ccircle cx='75' cy='250' r='0.6' fill='%23ffe9b8' opacity='0.35'/%3E%3Ccircle cx='583' cy='130' r='0.8' fill='%23fff' opacity='0.7'/%3E%3Ccircle cx='603' cy='410' r='0.6' fill='%23fff' opacity='0.35'/%3E%3Ccircle cx='574' cy='140' r='1' fill='%23ffe9b8' opacity='0.35'/%3E%3Ccircle cx='557' cy='124' r='1' fill='%23fff' opacity='0.35'/%3E%3Ccircle cx='599' cy='196' r='1' fill='%23fff' opacity='0.7'/%3E%3Ccircle cx='68' cy='65' r='0.8' fill='%23ffe9b8' opacity='0.7'/%3E%3Ccircle cx='548' cy='441' r='1' fill='%23ffe9b8' opacity='0.7'/%3E%3Ccircle cx='468' cy='374' r='1' fill='%23fff' opacity='0.35'/%3E%3Ccircle cx='253' cy='87' r='1' fill='%23ffe9b8' opacity='0.5'/%3E%3Ccircle cx='463' cy='298' r='0.6' fill='%23fff' opacity='0.7'/%3E%3Ccircle cx='432' cy='172' r='1' fill='%23fff' opacity='0.5'/%3E%3Ccircle cx='435' cy='44' r='0.6' fill='%23cfe2ff' opacity='0.5'/%3E%3Ccircle cx='362' cy='512' r='1.2' fill='%23fff' opacity='0.35'/%3E%3Ccircle cx='280' cy='489' r='0.6' fill='%23fff' opacity='0.7'/%3E%3Ccircle cx='321' cy='460' r='1' fill='%23ffe9b8' opacity='0.7'/%3E%3Ccircle cx='359' cy='27' r='1.2' fill='%23cfe2ff' opacity='0.35'/%3E%3Ccircle cx='123' cy='509' r='0.6' fill='%23fff' opacity='0.5'/%3E%3Ccircle cx='136' cy='257' r='1.2' fill='%23ffe9b8' opacity='0.5'/%3E%3Ccircle cx='86' cy='174' r='1.2' fill='%23ffe9b8' opacity='0.7'/%3E%3Ccircle cx='288' cy='144' r='1.2' fill='%23cfe2ff' opacity='0.7'/%3E%3Ccircle cx='429' cy='371' r='1.2' fill='%23fff' opacity='0.35'/%3E%3Ccircle cx='88' cy='184' r='0.8' fill='%23fff' opacity='0.7'/%3E%3Ccircle cx='242' cy='16' r='1.2' fill='%23fff' opacity='0.5'/%3E%3Ccircle cx='292' cy='8' r='0.8' fill='%23ffe9b8' opacity='0.7'/%3E%3Ccircle cx='382' cy='330' r='0.8' fill='%23fff' opacity='0.5'/%3E%3Ccircle cx='576' cy='405' r='1.2' fill='%23ffe9b8' opacity='0.5'/%3E%3Ccircle cx='110' cy='497' r='1.2' fill='%23fff' opacity='0.35'/%3E%3Ccircle cx='72' cy='217' r='1.2' fill='%23fff' opacity='0.35'/%3E%3Ccircle cx='352' cy='57' r='0.6' fill='%23fff' opacity='0.7'/%3E%3Ccircle cx='158' cy='107' r='1' fill='%23fff' opacity='0.35'/%3E%3Ccircle cx='216' cy='389' r='0.8' fill='%23cfe2ff' opacity='0.5'/%3E%3Ccircle cx='376' cy='489' r='0.6' fill='%23fff' opacity='0.5'/%3E%3Ccircle cx='481' cy='495' r='1.2' fill='%23cfe2ff' opacity='0.35'/%3E%3Ccircle cx='151' cy='108' r='1' fill='%23cfe2ff' opacity='0.5'/%3E%3Ccircle cx='169' cy='532' r='0.6' fill='%23fff' opacity='0.7'/%3E%3Ccircle cx='374' cy='154' r='0.6' fill='%23cfe2ff' opacity='0.7'/%3E%3Ccircle cx='97' cy='271' r='1' fill='%23fff' opacity='0.5'/%3E%3Ccircle cx='232' cy='518' r='1' fill='%23fff' opacity='0.7'/%3E%3Ccircle cx='203' cy='249' r='1.2' fill='%23fff' opacity='0.35'/%3E%3Ccircle cx='534' cy='508' r='1' fill='%23fff' opacity='0.35'/%3E%3Ccircle cx='290' cy='487' r='1' fill='%23fff' opacity='0.7'/%3E%3Ccircle cx='356' cy='461' r='1' fill='%23cfe2ff' opacity='0.35'/%3E%3Ccircle cx='229' cy='108' r='0.8' fill='%23ffe9b8' opacity='0.35'/%3E%3Ccircle cx='349' cy='213' r='1.2' fill='%23fff' opacity='0.5'/%3E%3Ccircle cx='356' cy='90' r='0.6' fill='%23ffe9b8' opacity='0.7'/%3E%3Ccircle cx='208' cy='493' r='0.8' fill='%23ffe9b8' opacity='0.7'/%3E%3Ccircle cx='344' cy='92' r='1.2' fill='%23ffe9b8' opacity='0.5'/%3E%3Ccircle cx='90' cy='166' r='0.8' fill='%23fff' opacity='0.35'/%3E%3Ccircle cx='158' cy='480' r='0.8' fill='%23ffe9b8' opacity='0.7'/%3E%3Ccircle cx='362' cy='163' r='0.8' fill='%23fff' opacity='0.35'/%3E%3Ccircle cx='109' cy='146' r='1.2' fill='%23fff' opacity='0.35'/%3E%3Ccircle cx='32' cy='261' r='0.8' fill='%23cfe2ff' opacity='0.7'/%3E%3Ccircle cx='250' cy='337' r='1' fill='%23ffe9b8' opacity='0.35'/%3E%3Ccircle cx='66' cy='366' r='1.2' fill='%23ffe9b8' opacity='0.7'/%3E%3Ccircle cx='137' cy='159' r='0.6' fill='%23ffe9b8' opacity='0.35'/%3E%3Ccircle cx='8' cy='157' r='0.8' fill='%23fff' opacity='0.5'/%3E%3Ccircle cx='127' cy='67' r='1' fill='%23ffe9b8' opacity='0.35'/%3E%3Ccircle cx='577' cy='62' r='0.8' fill='%23fff' opacity='0.5'/%3E%3Ccircle cx='47' cy='104' r='1.2' fill='%23fff' opacity='0.35'/%3E%3Ccircle cx='457' cy='337' r='0.8' fill='%23cfe2ff' opacity='0.5'/%3E%3Ccircle cx='524' cy='493' r='0.8' fill='%23cfe2ff' opacity='0.7'/%3E%3Ccircle cx='211' cy='462' r='0.8' fill='%23ffe9b8' opacity='0.35'/%3E%3Ccircle cx='405' cy='456' r='1' fill='%23fff' opacity='0.7'/%3E%3Ccircle cx='250' cy='442' r='0.6' fill='%23fff' opacity='0.7'/%3E%3Ccircle cx='314' cy='129' r='0.8' fill='%23cfe2ff' opacity='0.35'/%3E%3Ccircle cx='263' cy='144' r='1.2' fill='%23fff' opacity='0.7'/%3E%3Ccircle cx='100' cy='411' r='1.2' fill='%23fff' opacity='0.7'/%3E%3Ccircle cx='233' cy='169' r='1.2' fill='%23ffe9b8' opacity='0.5'/%3E%3Ccircle cx='435' cy='204' r='1' fill='%23cfe2ff' opacity='0.35'/%3E%3Ccircle cx='378' cy='23' r='1' fill='%23ffe9b8' opacity='0.5'/%3E%3Ccircle cx='22' cy='397' r='1' fill='%23cfe2ff' opacity='0.7'/%3E%3Ccircle cx='69' cy='119' r='0.8' fill='%23fff' opacity='0.35'/%3E%3Ccircle cx='275' cy='282' r='0.6' fill='%23fff' opacity='0.5'/%3E%3Ccircle cx='136' cy='436' r='1' fill='%23ffe9b8' opacity='0.35'/%3E%3Ccircle cx='553' cy='531' r='1.2' fill='%23cfe2ff' opacity='0.35'/%3E%3Ccircle cx='289' cy='62' r='0.8' fill='%23ffe9b8' opacity='0.35'/%3E%3Ccircle cx='279' cy='21' r='0.6' fill='%23cfe2ff' opacity='0.35'/%3E%3Ccircle cx='231' cy='72' r='1' fill='%23fff' opacity='0.5'/%3E%3Ccircle cx='15' cy='351' r='1.2' fill='%23cfe2ff' opacity='0.7'/%3E%3Ccircle cx='136' cy='48' r='0.8' fill='%23fff' opacity='0.35'/%3E%3Ccircle cx='272' cy='55' r='0.8' fill='%23fff' opacity='0.5'/%3E%3C/svg%3E");
+}
+.space::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='830' height='710'%3E%3Ccircle cx='647' cy='316' r='2.2' fill='%23fff' opacity='1'/%3E%3Ccircle cx='460' cy='516' r='2.2' fill='%23fff' opacity='1'/%3E%3Ccircle cx='359' cy='22' r='1.8' fill='%23fff' opacity='0.85'/%3E%3Ccircle cx='22' cy='521' r='2.2' fill='%23fff' opacity='1'/%3E%3Ccircle cx='255' cy='461' r='1.5' fill='%23ffe9b8' opacity='1'/%3E%3Ccircle cx='563' cy='406' r='2.2' fill='%23cfe2ff' opacity='0.85'/%3E%3Ccircle cx='239' cy='354' r='1.5' fill='%23fff' opacity='1'/%3E%3Ccircle cx='359' cy='59' r='1.5' fill='%23fff' opacity='0.85'/%3E%3Ccircle cx='644' cy='265' r='1.8' fill='%23fff' opacity='0.85'/%3E%3Ccircle cx='90' cy='685' r='1.8' fill='%23cfe2ff' opacity='0.85'/%3E%3Ccircle cx='713' cy='304' r='1.5' fill='%23ffe9b8' opacity='0.85'/%3E%3Ccircle cx='165' cy='279' r='1.8' fill='%23fff' opacity='1'/%3E%3Ccircle cx='376' cy='340' r='2.2' fill='%23cfe2ff' opacity='0.85'/%3E%3Ccircle cx='39' cy='320' r='1.5' fill='%23cfe2ff' opacity='0.85'/%3E%3Ccircle cx='5' cy='347' r='1.8' fill='%23fff' opacity='1'/%3E%3Ccircle cx='289' cy='518' r='2.2' fill='%23fff' opacity='0.85'/%3E%3C/svg%3E");
+  animation: starlight 7s ease-in-out infinite;
+}
+@keyframes starlight {
+  50% {
+    opacity: 0.45;
+  }
+}
 .sky {
   background: linear-gradient(#9fd0f3, #c8e4f8 45%, #e8f4fc);
 }
@@ -27,6 +66,70 @@
   color: var(--ink);
 }
 
+/* The Trinity, above everything */
+.trinityGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 80px);
+  align-items: center;
+}
+/* Hides any star that would land between the letters. */
+.trinityText {
+  --halo: 0 0 7px #0d1231;
+  text-shadow: var(--halo), var(--halo), var(--halo), var(--halo), var(--halo), var(--halo);
+}
+.trinityText h2 {
+  font-size: clamp(3.6rem, 9.5vw, 8rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 0.88;
+}
+.trinity {
+  display: block;
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+  overflow: visible;
+  filter: drop-shadow(0 0 36px #ffe2a055);
+}
+.isNot,
+.is {
+  fill: none;
+  stroke: #fffdf6;
+  stroke-width: 46;
+  stroke-linejoin: round;
+}
+.is {
+  stroke: #f7dc8b;
+}
+.bandText,
+.godText,
+.personText {
+  font-family: var(--serif-display);
+  font-weight: 600;
+  text-anchor: middle;
+  fill: #14304a;
+}
+.bandText {
+  font-size: 27px;
+}
+.god {
+  fill: #f4bf3a;
+  stroke: #fffdf6;
+  stroke-width: 6;
+}
+.godText {
+  font-size: 42px;
+}
+.person {
+  stroke: #fffdf6;
+  stroke-width: 6;
+}
+.personText {
+  font-size: 29px;
+  fill: #fffdf6;
+}
+
 /* Mary */
 .maryGrid {
   display: grid;
@@ -42,12 +145,14 @@
   line-height: 0.85;
   color: #1c5f9c;
 }
+.trinityText .role,
 .maryText .role {
   margin: 0.8em 0 1.2em;
   font-family: var(--serif-display);
   font-size: clamp(1.4rem, 2.6vw, 2rem);
   line-height: 1.2;
 }
+.trinityText blockquote,
 .maryText blockquote {
   margin: 1.6em 0 0;
   padding-top: 1.2em;
@@ -57,6 +162,7 @@
   font-style: italic;
   line-height: 1.35;
 }
+.trinityText cite,
 .maryText cite {
   display: block;
   margin-top: 0.5em;
@@ -207,6 +313,39 @@
   justify-self: center;
 }
 
+/* The virtues, under the two who lived them */
+.theological {
+  padding-top: clamp(24px, 4vw, 56px);
+  padding-bottom: clamp(24px, 4vw, 56px);
+}
+.cardinal {
+  margin-top: clamp(72px, 10vw, 136px);
+}
+.virtues {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(32px, 4vw, 56px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.virtues[data-count="4"] {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(28px, 3vw, 44px);
+}
+.virtues svg {
+  display: block;
+  width: 104px;
+  margin-bottom: 18px;
+}
+.virtues h3 {
+  font-size: 1.75rem;
+  font-weight: 600;
+}
+.virtues p {
+  margin: 0.4em 0 0;
+}
+
 /* The companions */
 .saints {
   display: grid;
@@ -336,6 +475,7 @@
 }
 
 @media (max-width: 900px) {
+  .trinityGrid,
   .maryGrid,
   .josephPanel {
     grid-template-columns: 1fr;
@@ -348,6 +488,26 @@
   }
   .josephText {
     padding-bottom: 0;
+  }
+}
+@media (max-width: 960px) {
+  .virtues[data-count="4"] {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 640px) {
+  .virtues,
+  .virtues[data-count="4"] {
+    grid-template-columns: 1fr;
+  }
+  .virtues li {
+    display: grid;
+    grid-template-columns: 72px minmax(0, 1fr);
+    gap: 20px;
+  }
+  .virtues svg {
+    width: 72px;
+    margin: 0;
   }
 }
 @media (max-width: 560px) {
