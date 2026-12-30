@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
 import loop from "@/components/code/Loop.module.css";
-import { Pathfinder } from "@/components/code/Pathfinder";
-import { SeeIt } from "@/components/code/SeeIt";
 import { NextChapter } from "@/components/sections/NextChapter";
 import { PageHeader } from "@/components/sections/PageHeader";
 import { Terminal } from "@/components/Terminal";
@@ -40,28 +38,6 @@ export default function ProgrammingPage() {
               A working shell. Try <code>help</code>, <code>date</code> or <code>cd court</code>.
             </figcaption>
           </figure>
-        </div>
-      </section>
-
-      <section className="section" aria-labelledby="see">
-        <div className="wrap">
-          <div className="section-head">
-            <h2 id="see">A picture finds it first</h2>
-          </div>
-          <SeeIt />
-        </div>
-      </section>
-
-      <section className="section" aria-labelledby="think">
-        <div className="wrap">
-          <div className="section-head">
-            <h2 id="think">Watch an algorithm think</h2>
-            <p>
-              I can tell you one search is smarter than another, or you can watch both of them look for the same way out.
-              The blue squares are everywhere it checked.
-            </p>
-          </div>
-          <Pathfinder />
         </div>
       </section>
 

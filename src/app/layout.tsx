@@ -2,7 +2,9 @@ import type { Metadata, Viewport } from "next";
 import { Fraunces, JetBrains_Mono, Newsreader } from "next/font/google";
 import { LiturgyProvider } from "@/components/LiturgyProvider";
 import { Masthead } from "@/components/Masthead";
+import { MiniTimer } from "@/components/MiniTimer";
 import { RevealObserver } from "@/components/RevealObserver";
+import { RoundTimerProvider } from "@/components/RoundTimerProvider";
 import { SiteFrame } from "@/components/SiteFrame";
 import { Footer } from "@/components/sections/Footer";
 import { site } from "@/content/site";
@@ -60,11 +62,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body>
         <div className="grain" aria-hidden="true" />
         <LiturgyProvider>
-          <SiteFrame>
-            <Masthead />
-            <main id="top">{children}</main>
-            <Footer />
-          </SiteFrame>
+          <RoundTimerProvider>
+            <SiteFrame>
+              <Masthead />
+              <main id="top">{children}</main>
+              <Footer />
+              <MiniTimer />
+            </SiteFrame>
+          </RoundTimerProvider>
           <RevealObserver />
         </LiturgyProvider>
       </body>

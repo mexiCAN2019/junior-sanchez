@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { RallyCourt } from "@/components/RallyCourt";
 import { NextChapter } from "@/components/sections/NextChapter";
 import { PageHeader } from "@/components/sections/PageHeader";
 import { Matches } from "@/components/tennis/Matches";
@@ -83,16 +82,6 @@ export default function TennisPage() {
             <p>The bar under each score is how long they were out there.</p>
           </div>
           <Matches />
-        </div>
-      </section>
-
-      <section className="section" aria-labelledby="rally">
-        <div className="wrap">
-          <div className="section-head">
-            <h2 id="rally">Your turn</h2>
-            <p>Keep the rally going. It gets harder the longer you last.</p>
-          </div>
-          <RallyCourt />
         </div>
       </section>
 

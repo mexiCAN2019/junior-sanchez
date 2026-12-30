@@ -1,111 +1,29 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
-import { clack, ringBell } from "@/lib/audio";
+import { useEffect, useRef } from "react";
+import { ringBell } from "@/lib/audio";
+import { format, PHASE_LABEL, ROUNDS, useRoundTimer } from "./RoundTimerProvider";
 import styles from "./RoundTimer.module.css";
 
-const ROUND_SECONDS = 180;
-const REST_SECONDS = 60;
-const ROUNDS = 5;
-
-type Phase = "ready" | "fight" | "rest" | "done";
-interface Clock {
-  phase: Phase;
-  round: number;
-  remaining: number;
-}
-
-const READY: Clock = { phase: "ready", round: 1, remaining: ROUND_SECONDS };
-
-const PHASE_LABEL: Record<Phase, string> = {
-  ready: "Gloves on",
-  fight: "Fight",
-  rest: "Rest",
-  done: "Touch gloves — that's a wrap",
-};
-
-function format(seconds: number) {
-  const m = Math.floor(seconds / 60);
-  const s = seconds % 60;
-  return `${m}:${String(s).padStart(2, "0")}`;
-}
-
+/** The full-size timer. Once it scrolls away, MiniTimer takes over in the corner. */
 export function RoundTimer() {
-  const [clock, setClock] = useState<Clock>(READY);
-  const [running, setRunning] = useState(false);
-  // Mirrors of state for the interval callback, written alongside every update.
-  const clockRef = useRef<Clock>(READY);
-  const endAt = useRef(0);
-  const warned = useRef(false);
-
-  const commit = useCallback((next: Clock) => {
-    clockRef.current = next;
-    setClock(next);
-  }, []);
-
-  const begin = useCallback(
-    (phase: "fight" | "rest", round: number, seconds: number) => {
-      endAt.current = Date.now() + seconds * 1000;
-      warned.current = false;
-      commit({ phase, round, remaining: seconds });
-    },
-    [commit],
-  );
+  const { clock, running, paused, progress, label, primary, reset, setFullVisible } = useRoundTimer();
+  const clockEl = useRef<HTMLParagraphElement>(null);
 
   useEffect(() => {
-    if (!running) return;
-    const id = window.setInterval(() => {
-      const c = clockRef.current;
-      const left = Math.max(0, Math.ceil((endAt.current - Date.now()) / 1000));
-
-      if (c.phase === "fight" && left <= 10 && left > 0 && !warned.current) {
-        warned.current = true;
-        clack();
-      }
-      if (left > 0) {
-        if (left !== c.remaining) commit({ ...c, remaining: left });
-        return;
-      }
-
-      if (c.phase === "fight") {
-        ringBell(3);
-        if (c.round >= ROUNDS) {
-          commit({ phase: "done", round: c.round, remaining: 0 });
-          setRunning(false);
-        } else {
-          begin("rest", c.round, REST_SECONDS);
-        }
-      } else if (c.phase === "rest") {
-        ringBell(1);
-        begin("fight", c.round + 1, ROUND_SECONDS);
-      }
-    }, 200);
-    return () => window.clearInterval(id);
-  }, [running, begin, commit]);
-
-  function primary() {
-    if (running) {
-      setRunning(false);
-      return;
-    }
-    if (clock.phase === "ready" || clock.phase === "done") {
-      ringBell(1);
-      begin("fight", 1, ROUND_SECONDS);
-    } else {
-      endAt.current = Date.now() + clock.remaining * 1000;
-    }
-    setRunning(true);
-  }
-
-  function reset() {
-    setRunning(false);
-    commit(READY);
-  }
-
-  const total = clock.phase === "rest" ? REST_SECONDS : ROUND_SECONDS;
-  const progress = clock.phase === "ready" ? 0 : 1 - clock.remaining / total;
-  const paused = !running && (clock.phase === "fight" || clock.phase === "rest");
-  const label = running ? "Pause" : paused ? "Resume" : clock.phase === "done" ? "Again" : "Start";
+    const el = clockEl.current;
+    if (!el) return;
+    // The top margin discounts the strip hidden behind the sticky masthead.
+    const io = new IntersectionObserver(([entry]) => setFullVisible(entry.isIntersecting), {
+      rootMargin: "-64px 0px 0px 0px",
+      threshold: 0.5,
+    });
+    io.observe(el);
+    return () => {
+      io.disconnect();
+      setFullVisible(false);
+    };
+  }, [setFullVisible]);
 
   return (
     <div className={`${styles.timer} ${styles[clock.phase]}`}>
@@ -132,7 +50,7 @@ export function RoundTimer() {
         {PHASE_LABEL[clock.phase]}
         {paused ? " (paused)" : ""}
       </p>
-      <p className={styles.clock} role="timer" aria-live="off">
+      <p ref={clockEl} className={styles.clock} role="timer" aria-live="off">
         {format(clock.remaining)}
       </p>
       <div className={styles.track} aria-hidden="true">
